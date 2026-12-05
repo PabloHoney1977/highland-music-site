@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sawdust School project</title>
+<meta name="description" content="Someone shared a Sawdust School project with you. Open it in Sawdust School.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="narrow">
+  <div style="font-size:44px">🪚</div>
+  <h1>Someone shared a Sawdust School project with you.</h1>
+  <p>Open it in Sawdust School to see the 3D model, cut list and step-by-step shop mode.</p>
+  <a class="btn" id="open" href="#">Open in Sawdust School</a>
+  <a class="btn alt" href="https://apps.apple.com/app/idREPLACE_ME">Get it on the App Store</a>
+  <a class="btn alt" href="https://play.google.com/store/apps/details?id=com.pablohoney.sawdustschool">Get it on Google Play</a>
+</main>
+<footer>Sawdust School is made by Highland Music LLC. <br><a href="../support.html">Support</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a></footer>
+<script>
+  // Links look like /sawdust-school/project/?id=p6-picture-frame (a static host can't route /project/<id>).
+  var id = new URLSearchParams(location.search).get('id') || '';
+  document.getElementById('open').href = 'sawdustschool://project/' + encodeURIComponent(id);
+</script>
+</body>
+</html>

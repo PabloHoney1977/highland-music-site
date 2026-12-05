@@ -1,0 +1,19 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "NZDV3AFAEG.com.pablohoney.sawdustschool"
+        ],
+        "components": [
+          {
+            "/": "/sawdust-school/import*"
+          },
+          {
+            "/": "/sawdust-school/project*"
+          }
+        ]
+      }
+    ]
+  }
+}

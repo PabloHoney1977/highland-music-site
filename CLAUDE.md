@@ -15,6 +15,8 @@ Each app has its own repo with its own `CLAUDE.md` for app-specific architecture
 
 All three ship under bundle IDs on the `com.pablohoney.*` namespace, single-file React PWA + Capacitor pattern, Codemagic CI/CD, no Mac required.
 
+- **Sawdust School** (added 2026-12-05) — woodworking app, `PabloHoney1977/woodworking-app`. It's the odd one out: Expo/React Native built with EAS (not Capacitor/Codemagic), iPhone + Android, and subscriptions + lifetime (not a one-time unlock) because its AI features have running costs. Its pages live in **`/sawdust-school/`** with their own `style.css`: `privacy.html`, `terms.html` and `support.html`, plus the share-link landing pages `import/` and `project/?id=`. It needs its own privacy/support pages because the site-wide ones say "music apps" and "no subscriptions". **Don't move or rename `/sawdust-school/import*`, `/sawdust-school/project*` or `/.well-known/apple-app-site-association`:** shipped app builds open those links, and the root `.nojekyll` is what lets GitHub Pages serve `.well-known`. Android's `.well-known/assetlinks.json` is still to come (it needs the Play app-signing SHA-256).
+
 ## Business / Legal Status
 > Not legal advice — confirm specifics with a small-business/IP attorney or CPA.
 
