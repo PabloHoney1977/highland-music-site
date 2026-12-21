@@ -15,7 +15,7 @@ Each app has its own repo with its own `CLAUDE.md` for app-specific architecture
 | App | Repo (visibility) | Web | iPhone | Android |
 |---|---|---|---|---|
 | **Archtone** (formerly Jazz Guitar Lab) | `Jazz-Guitar-App` (public) | GitHub Pages, free tier only | Live | Live (Paul, 2026-12-14) |
-| **Highland Piper** (formerly Highland Ear) | `Bagpipe-ear-training` (private) | none | near submission | workflow ready; RevenueCat `goog_` key not filled in |
+| **Bagpipe Ear Trainer** (renamed 2026-12-19; formerly Highland Piper, before that Highland Ear) | `Bagpipe-ear-training` (private) | none | near submission | workflow ready; RevenueCat `goog_` key not filled in |
 | **Note Garden** (formerly Note Quest) | `Note-Quest` (public) | GitHub Pages | v1.0 approved; 1.0.1 rename pending | none |
 | **Piano Chords Lab** | `Piano-Chords-Lab` (public) | GitHub Pages, pre-launch | scaffold | none |
 | **Bagpipe Lab** | `Bagpipe-Lab` (public) | GitHub Pages preview | scaffold, early | none |
