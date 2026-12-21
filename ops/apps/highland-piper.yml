@@ -1,0 +1,32 @@
+# Highland Piper (formerly Highland Ear). The ids keep the old name on purpose — they're permanent.
+name: Highland Piper
+repo: PabloHoney1977/Bagpipe-ear-training
+
+stores:
+  apple:
+    bundle_id: com.pablohoney.highlandear
+    app_id: "6843668828"
+    locales: [en-GB, en-US]            # the app's main language in App Store Connect is English (U.K.)
+  google:
+    package: com.pablohoney.highlandear
+
+products:
+  - id: highland_ear_pro_unlock       # Archtone already has pro_unlock; ids are unique per Apple account
+    kind: one_time
+    price_usd: 19.99                   # raised from 14.99 on 2026-12-13
+    name: Highland Piper Pro
+    description: Every level, embellishment and drum style
+    apple_reference_name: Highland Ear Pro Unlock
+
+revenuecat:
+  secret: REVENUECAT_KEY_HIGHLAND_PIPER
+  project: Highland Ear                # the project kept its old name
+  entitlement: highland_ear_pro        # the app also accepts "pro"
+  entitlement_name: Highland Piper Pro
+  offering: default
+  package: $rc_lifetime
+
+codemagic:
+  workflows:
+    ios: ios-app-store
+    android: android-google-play

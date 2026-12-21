@@ -1,0 +1,10 @@
+# Piobaireachd Lab — web app on Cloudflare Pages (its README says every merge to main redeploys it).
+name: Piobaireachd Lab
+repo: PabloHoney1977/piobaireachd-lab
+
+cloudflare:
+  pages:
+    project: piobaireachd-lab
+    branch: main
+    build_command: npm run build
+    output_dir: dist

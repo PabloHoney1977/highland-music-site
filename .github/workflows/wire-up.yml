@@ -1,0 +1,96 @@
+# GitHub → Actions → "Wire up an app" → Run workflow. Works from the GitHub phone app too.
+# Leave "apply" unticked to only see what would change (the summary page lists it);
+# tick it to make the changes. Every push also checks the fact sheets and runs the tests.
+#
+# The tool itself lives in ops/. The keys live in this repo's secrets (Settings → Secrets and variables →
+# Actions); see ops/SETUP.md. This repo is public, so these run logs are public too: the tool never prints
+# a key (GitHub masks them as well), only ids, prices and states that the stores show anyway.
+
+name: Wire up an app
+run-name: >-
+  ${{ github.event_name == 'workflow_dispatch'
+      && format('{0} · {1} · {2}{3}', inputs.app, inputs.steps, inputs.apply && 'APPLY' || 'dry run',
+                inputs.build != 'none' && format(' · build {0}', inputs.build) || '')
+      || 'Check fact sheets' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Which app (when you add a fact sheet in ops/apps/, add it to this list too)
+        type: choice
+        required: true
+        options:
+          - highland-piper
+          - archtone
+          - sawdust-school
+          - ldpd-website
+          - piobaireachd-lab
+      steps:
+        description: Which service
+        type: choice
+        default: all
+        options: [all, apple, google, revenuecat, codemagic, cloudflare]
+      apply:
+        description: Make the changes (unticked = only report what would change)
+        type: boolean
+        default: false
+      build:
+        description: Start a Codemagic build too (only when "apply" is ticked)
+        type: choice
+        default: none
+        options: [none, ios, android, both]
+      branch:
+        description: Branch to build
+        type: string
+        default: main
+  push:
+    paths: ['ops/**', '.github/workflows/wire-up.yml']
+  pull_request:
+    paths: ['ops/**', '.github/workflows/wire-up.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ops
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: ops/package-lock.json }
+      - run: npm ci
+      - run: npm test
+      - run: node ops.mjs check
+
+  wire-up:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120   # a Codemagic build can take an hour; this waits for it
+    defaults:
+      run:
+        working-directory: ops
+    concurrency:
+      group: wire-up-${{ inputs.app }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: ops/package-lock.json }
+      - run: npm ci
+      - name: ${{ inputs.app }} — ${{ inputs.apply && 'apply' || 'dry run' }}
+        env:
+          # Every secret at once, so each fact sheet can name its own RevenueCat key.
+          SECRETS_JSON: ${{ toJSON(secrets) }}
+          # Inputs go through env, never straight into the command line.
+          APP: ${{ inputs.app }}
+          STEPS: ${{ inputs.steps }}
+          APPLY: ${{ inputs.apply && '--apply' || '' }}
+          BUILD: ${{ inputs.build }}
+          BRANCH: ${{ inputs.branch }}
+        run: node ops.mjs "$APP" "$STEPS" $APPLY --build "$BUILD" --branch "$BRANCH"
