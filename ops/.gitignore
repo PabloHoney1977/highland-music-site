@@ -1,7 +1,0 @@
-node_modules/
-*.p8
-*.pem
-*.jks
-*.keystore
-service-account*.json
-.env*
