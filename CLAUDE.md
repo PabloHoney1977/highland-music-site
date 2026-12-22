@@ -10,7 +10,13 @@ Each app has its own repo with its own `CLAUDE.md` for app-specific architecture
 
 ## Apps
 > Status as of 2026-12-21. Each app's own CLAUDE.md is the detailed truth; this is the map. Paul's target for every
-> music app: a PWA, an iPhone app and an Android app. The PWA is the free version with links to the stores.
+> music app: a PWA, an iPhone app and an Android app.
+>
+> **Web versions are paid too (Paul, 2026-12-21; replaces "the PWA is the free version with links to the stores").**
+> The web version has the same free tier and sells the same Pro unlock as the apps, and a Pro bought on iPhone or
+> Android must unlock the web version (and a web purchase should unlock the apps). This means one RevenueCat customer
+> id shared across platforms, so some way to link devices: sign-in or a link code. How is not decided yet. Until it's
+> built, the web versions stay free tier only (no free local unlock).
 
 | App | Repo (visibility) | Web | iPhone | Android |
 |---|---|---|---|---|
