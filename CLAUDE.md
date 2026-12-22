@@ -16,11 +16,19 @@ Each app has its own repo with its own `CLAUDE.md` for app-specific architecture
 |---|---|---|---|---|
 | **Archtone** (formerly Jazz Guitar Lab) | `Jazz-Guitar-App` (public) | GitHub Pages, free tier only | Live | Live (Paul, 2026-12-14) |
 | **Bagpipe Ear Trainer** (renamed 2026-12-19; formerly Highland Piper, before that Highland Ear) | `Bagpipe-ear-training` (private) | none | near submission | workflow ready; RevenueCat `goog_` key not filled in |
-| **Note Garden** (formerly Note Quest) | `Note-Quest` (public) | GitHub Pages | v1.0 approved; 1.0.1 rename pending | none |
+| **Note Garden** (formerly Note Quest) | `Note-Quest` (public) | GitHub Pages | Live, v1.0.2 (App Store Connect API, 2026-12-21) | Play listing being prepared, not live |
 | **Piano Chords Lab** | `Piano-Chords-Lab` (public) | GitHub Pages, pre-launch | scaffold | none |
-| **Bagpipe Lab** | `Bagpipe-Lab` (public) | GitHub Pages preview | scaffold, early | none |
+| **Bagpipe Lab** | `Bagpipe-Lab` (public) | Cloudflare Pages, https://bagpipe-lab.pages.dev (2026-12-21) | App Store record exists, 1.0 not submitted | none |
 | **Piobaireachd Lab** | `piobaireachd-lab` (private) | Cloudflare Pages, https://piobaireachd-lab.pages.dev (2026-12-14) | planned | planned |
 | **Fretfire** | `Fret-Fire` (private) | not hosted | none | none — no monetisation yet |
+
+Bagpipe Ear Trainer's App Store Connect record is still named "Highland Ear: Bagpipe Training" (1.0, not submitted).
+
+**The public homepage (`index.html`) shows each app's status as badges per platform** (live = solid, soon = dashed)
+and links only to what is really out: store pages, plus the web versions of Archtone, Bagpipe Lab and Piobaireachd
+Lab. Note Garden's and Piano Chords Lab's web builds are deliberately not linked (Note Garden's web build unlocks
+Pro locally for testing). Fretfire isn't listed (private, nothing public). When an app's status changes, update
+its card here too.
 
 All on `com.pablohoney.*` bundle IDs, Capacitor + Codemagic + RevenueCat one-time unlock (Sawdust School excepted, below).
 **Known problems before those apps ship:** Piano Chords Lab loads React from unpkg (the offline black-screen bug
