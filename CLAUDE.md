@@ -25,18 +25,18 @@ Each app has its own repo with its own `CLAUDE.md` for app-specific architecture
 | **Note Garden** (formerly Note Quest) | `Note-Quest` (public) | GitHub Pages | Live, v1.0.2 (App Store Connect API, 2026-12-21) | Play listing being prepared, not live |
 | **Piano Chords Lab** | `Piano-Chords-Lab` (public) | GitHub Pages, pre-launch | scaffold | none |
 | **Bagpipe Lab** | `Bagpipe-Lab` (public) | Cloudflare Pages, https://bagpipe-lab.pages.dev (2026-12-21) | App Store record exists, 1.0 not submitted | none |
-| **Piobaireachd Lab** | `piobaireachd-lab` (private) | Cloudflare Pages, https://piobaireachd-lab.pages.dev (2026-12-14) | planned | planned |
+| **Piobaireachd Lab** | `piobaireachd-lab` (private) | part of Bagpipe Lab since 2026-12-24; its old address sends people there | — | — |
 | **Fretfire** | `Fret-Fire` (private) | not hosted | none | none — no monetisation yet |
 
 Bagpipe Ear Trainer's App Store Connect record is still named "Highland Ear: Bagpipe Training" (1.0, not submitted).
 
 **The public homepage (`index.html`) shows each app's status as badges per platform** (live = solid, soon = dashed)
-and links only to what is really out: store pages, plus the web versions of Archtone, Bagpipe Lab and Piobaireachd
-Lab. Note Garden's and Piano Chords Lab's web builds are deliberately not linked (Note Garden's web build unlocks
+and links only to what is really out: store pages, plus the web versions of Archtone and Bagpipe Lab. Note Garden's and Piano Chords Lab's web builds are deliberately not linked (Note Garden's web build unlocks
 Pro locally for testing). Fretfire isn't listed (private, nothing public). When an app's status changes, update
 its card here too.
 
-All on `com.pablohoney.*` bundle IDs, Capacitor + Codemagic + RevenueCat one-time unlock (Sawdust School excepted, below).
+All on `com.pablohoney.*` bundle IDs, Capacitor + Codemagic + RevenueCat one-time unlock (excepted: Sawdust School, below, and Bagpipe Lab, which sells Pro yearly
+or for life, per its merge plan).
 **Known problems before those apps ship:** Piano Chords Lab loads React from unpkg (the offline black-screen bug
 Archtone had — vendor it) and uses product id `pro_unlock`, which Archtone already owns (Apple product ids are unique
 per account — prefix with the app name). Note Garden is a kids' app: Apple Kids category and Google Families rules ban
