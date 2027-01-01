@@ -42,6 +42,10 @@ Archtone had — vendor it) and uses product id `pro_unlock`, which Archtone alr
 per account — prefix with the app name). Note Garden is a kids' app: Apple Kids category and Google Families rules ban
 third-party analytics (PostHog) and need a grown-up gate before purchases and outside links.
 
+- **`/archtone/` (added 2027-01-01) is where Archtone's Share links point** (`/archtone/?play=autumn&k=7…`, from app version 2.2 on).
+  It only forwards to the web app, keeping the `?…` part. **Don't move, rename or delete it:** sent links can't be changed.
+  If Archtone's web version ever moves off GitHub Pages, change the address in `archtone/index.html` and old links keep working.
+
 - **Sawdust School** (added 2026-12-05) — woodworking app, `PabloHoney1977/woodworking-app`. It's the odd one out: Expo/React Native built with EAS (not Capacitor/Codemagic), iPhone + Android, and subscriptions + lifetime (not a one-time unlock) because its AI features have running costs. Its pages live in **`/sawdust-school/`** with their own `style.css`: `privacy.html`, `terms.html` and `support.html`, plus the share-link landing pages `import/` and `project/?id=`. It needs its own privacy/support pages because the site-wide ones say "music apps" and "no subscriptions". **Don't move or rename `/sawdust-school/import*`, `/sawdust-school/project*` or `/.well-known/apple-app-site-association`:** shipped app builds open those links, and the root `.nojekyll` is what lets GitHub Pages serve `.well-known`. Android's `.well-known/assetlinks.json` is still to come (it needs the Play app-signing SHA-256).
 
 ## Business / Legal Status
